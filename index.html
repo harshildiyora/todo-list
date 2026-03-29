@@ -2,28 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Advanced Todo App</title>
+  <title>Dark Todo App</title>
 
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f4f6f8;
+      background: #121212;
+      color: #e0e0e0;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
+      margin: 0;
     }
 
     .container {
-      background: white;
+      background: #1e1e1e;
       padding: 20px;
       width: 380px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
     }
 
     h2 {
       text-align: center;
+      margin-bottom: 15px;
+      color: #ffffff;
     }
 
     .input-group {
@@ -34,22 +38,34 @@
 
     input {
       flex: 1;
-      padding: 8px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
+      padding: 10px;
+      border: 1px solid #333;
+      border-radius: 6px;
+      background: #2a2a2a;
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: #888;
     }
 
     button {
       padding: 6px 10px;
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
       color: white;
+      transition: 0.2s;
     }
 
-    .add-btn { background: #007bff; }
-    .edit-btn { background: orange; }
-    .delete-btn { background: red; }
+    .add-btn { background: #3a86ff; }
+    .add-btn:hover { background: #265dbe; }
+
+    .edit-btn { background: #ff9f1c; }
+    .edit-btn:hover { background: #cc7f14; }
+
+    .delete-btn { background: #ff4d4d; }
+    .delete-btn:hover { background: #cc0000; }
 
     ul {
       list-style: none;
@@ -60,10 +76,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px;
+      padding: 10px;
       margin-bottom: 8px;
-      background: #f1f1f1;
-      border-radius: 5px;
+      background: #2a2a2a;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    li:hover {
+      background: #333;
     }
 
     .left {
@@ -72,9 +93,14 @@
       gap: 10px;
     }
 
+    input[type="checkbox"] {
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+
     .completed span {
       text-decoration: line-through;
-      color: gray;
+      color: #888;
     }
 
     .actions {
@@ -87,7 +113,7 @@
 <body>
 
 <div class="container">
-  <h2>Todo List</h2>
+  <h2>🌙 Todo List</h2>
 
   <div class="input-group">
     <input type="text" id="taskInput" placeholder="Enter task..." />
@@ -112,7 +138,6 @@
       const li = document.createElement("li");
       if (task.completed) li.classList.add("completed");
 
-      // LEFT SIDE (checkbox + text)
       const leftDiv = document.createElement("div");
       leftDiv.className = "left";
 
@@ -127,7 +152,6 @@
       leftDiv.appendChild(checkbox);
       leftDiv.appendChild(span);
 
-      // ACTION BUTTONS
       const actions = document.createElement("div");
       actions.className = "actions";
 
@@ -186,7 +210,6 @@
     }
   }
 
-  // Initial render
   renderTasks();
 </script>
 
